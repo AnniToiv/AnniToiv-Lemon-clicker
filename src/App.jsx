@@ -1,3 +1,5 @@
+import Header from './components/Header'
+
 import Booster from './components/Booster'
 
 import Balance from './components/Balance'
@@ -11,6 +13,7 @@ function App() {
   return (
     <>
       <div>
+        <Header>lemon clicker</Header>
         <Balance total="157" />
         <Lemon />
         <Booster value="3.2" />
