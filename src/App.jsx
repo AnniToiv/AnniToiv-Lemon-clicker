@@ -22,9 +22,8 @@ function App() {
     <>
       <div>
         <Header>lemon clicker</Header>
-        <Lemon onClick={handleClick} />
+         <Lemon onClick={handleClick} />
         <Balance total={clicks} />
-        <Lemon />
         <Booster value="3.2" />
       </div>  
     </>
