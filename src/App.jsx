@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+import Menu from './components/Menu'
+
 import Header from './components/Header'
 
 import Booster from './components/Booster'
@@ -17,17 +19,21 @@ function App() {
     // Kasvatetaan napautusten määrää yhdellä.
     setClicks(clicks + 1)
   }
-
   return (
-    <>
-      <div>
-        <Header>lemon clicker</Header>
-         <Lemon onClick={handleClick} />
-        <Balance total={clicks} />
-        <Booster value="3.2" />
-      </div>  
-    </>
+    <div className="root">
+      <div className="root_content">
+        <div className="container clicker">
+          <Header>lemon clicker</Header>
+          <Balance total={clicks} />
+          <Lemon />
+          <Lemon onClick={handleClick} />
+          <Booster value="3.2" />
+        </div>
+      </div>
+      <Menu items={2} />
+    </div>  
   )
+
 }
 
 export default App
