@@ -4,7 +4,7 @@ import iconSettings from '../assets/settings.svg'
 
 function Menu(props) {
 
-   return (
+     return (
     <div className="menu">
       <div>
         <img src={iconLemon} alt="main" />
