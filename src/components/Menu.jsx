@@ -1,6 +1,6 @@
-import iconLemon from '../assets/lemon.svg'
-import iconPackage from '../assets/package.svg'
-import iconSettings from '../assets/settings.svg'
+import iconLemon from '../assets/lemon.svg.svg'
+import iconPackage from '../assets/package.svg.svg'
+import iconSettings from '../assets/settings.svg.svg'
 
 function Menu(props) {
 
