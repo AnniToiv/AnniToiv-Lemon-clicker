@@ -2,13 +2,7 @@ import { useState } from 'react'
 
 import Menu from './components/Menu'
 
-import Header from './components/Header'
-
-import Booster from './components/Booster'
-
-import Balance from './components/Balance'
-
-import Lemon from './components/Lemon'
+import Clicker from './pages/Clicker'
 
 import './App.css'
 
@@ -26,12 +20,7 @@ function App() {
    return (
     <div className="root">
       <div className="root_content">
-        <div className="container clicker">
-          <Header>lemon clicker</Header>
-          <Balance total={stats.clicks} />
-          <Lemon onClick={handleClick} />
-          <Booster value={stats.increase} />
-        </div>
+        <Clicker stats={stats} handleClick={handleClick} />
       </div>
       <Menu items={stats.itemstobuy} />
     </div>
