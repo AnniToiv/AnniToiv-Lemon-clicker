@@ -2,7 +2,7 @@ import AppRouter from './components/AppRouter'
   return (
     <AppRouter stats={stats} handleClick={handleClick} />
   )
-
+  
 import { useState } from 'react'
 
 import './App.css'
