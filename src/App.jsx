@@ -1,8 +1,5 @@
 import AppRouter from './components/AppRouter'
-  return (
-    <AppRouter stats={stats} handleClick={handleClick} />
-  )
-  
+
 import { useState } from 'react'
 
 import './App.css'
@@ -18,13 +15,8 @@ function App() {
     // Tallennetaan päivitetty stats-muuttuja.
     setStats(newstats); 
   }
-   return (
-    <div className="root">
-      <div className="root_content">
-        <Clicker stats={stats} handleClick={handleClick} />
-      </div>
-      <Menu items={stats.itemstobuy} />
-    </div>
+    return (
+    <AppRouter stats={stats} handleClick={handleClick} />
   )
 
 }
