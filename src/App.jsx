@@ -1,8 +1,9 @@
+import AppRouter from './components/AppRouter'
+  return (
+    <AppRouter stats={stats} handleClick={handleClick} />
+  )
+
 import { useState } from 'react'
-
-import Menu from './components/Menu'
-
-import Clicker from './pages/Clicker'
 
 import './App.css'
 
