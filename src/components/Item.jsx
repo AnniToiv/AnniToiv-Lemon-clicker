@@ -1,4 +1,4 @@
-import iconLemon from '../assets/lemon.svg'
+import iconLemon from '../assets/lemon.svg.svg'
 
 // Funktio, joka selvittää kuvan polun suoritusaikana.
 function getImageUrl(name) {  

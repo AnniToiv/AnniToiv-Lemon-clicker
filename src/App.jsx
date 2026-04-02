@@ -6,8 +6,8 @@ import { useState } from 'react'
 
 import './App.css'
 
-function App
-  const [storeitems,setStoreitems] = useState(items)() {
+function App() {
+  const [storeitems,setStoreitems] = useState(items) 
      // Luodaan tilamuuttuja, johon tallennetaan pelin laskennalliset tiedot.
   const [stats, setStats] = useState({clicks: 0, balance: 0, increase: 1, itemstobuy: 0})
    const handleClick = () => {
