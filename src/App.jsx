@@ -1,3 +1,5 @@
+import getPurchasableItems from './utils/getPurchasableItems'
+
 import round from './utils/round'
 
 import items from './config/items.js'
@@ -19,7 +21,9 @@ function App() {
     newstats.clicks = newstats.clicks + 1;
         // Kasvatetaan sitruunoiden määrää kasvatusarvolla.
      newstats.balance = round(newstats.balance + newstats.increase,1)
-    // Tallennetaan päivitetty stats-muuttuja.
+        // Lasketaan ostettavissa olevien tuotteiden lukumäärä.
+    newstats.itemstobuy = countBuyableItems(storeitems,newstats.balance)
+     // Tallennetaan päivitetty stats-muuttuja.
     setStats(newstats); 
    }
 
@@ -52,8 +56,18 @@ function App() {
         newstats.increase = round(increase,1)
       newstats.upgrades = upgrades
       // Tallennetaan uudet tilamuuttujien arviot.
+            // Lasketaan ostettavissa olevien tuotteiden lukumäärä.
+      newstats.itemstobuy = countBuyableItems(newstoreitems,newstats.balance)
       setStoreitems(newstoreitems)
       setStats(newstats)
+        // Laskee niiden tuotteiden lukumäärän, joiden ostamiseen on varaa.
+  const countBuyableItems = (items, balance) => {       
+    let total = 0
+    getPurchasableItems(items).forEach(item => {
+      if (item.price <= balance) total++
+    })
+    return total
+  }
    }
   }
   return (
