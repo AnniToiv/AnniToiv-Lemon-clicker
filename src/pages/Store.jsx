@@ -3,11 +3,12 @@ import Item from '../components/Item'
 import Header from '../components/Header'
 
 function Store(props) {
-    // Muodostetaan renderöitävä tuotelista.
+  // Muodostetaan renderöitävä tuotelista.
   const items = props.storeitems.map(item => (
     <Item key={item.id}
           item={item}
-          handlePurchase={props.handlePurchase} />
+          handlePurchase={props.handlePurchase} 
+          disabled={props.stats.balance < item.price} />
   ))
 
   return (
