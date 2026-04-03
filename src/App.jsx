@@ -11,6 +11,13 @@ import { useState } from 'react'
 import './App.css'
 
 function App() {
+    const countBuyableItems = (items, balance) => {       
+    let total = 0
+    getPurchasableItems(items).forEach(item => {
+      if (item.price <= balance) total++
+    })
+    return total
+  }
   const [storeitems,setStoreitems] = useState(items) 
      // Luodaan tilamuuttuja, johon tallennetaan pelin laskennalliset tiedot.
   const [stats, setStats] = useState({clicks: 0, balance: 0, increase: 1, itemstobuy: 0})
@@ -60,14 +67,6 @@ function App() {
       newstats.itemstobuy = countBuyableItems(newstoreitems,newstats.balance)
       setStoreitems(newstoreitems)
       setStats(newstats)
-        // Laskee niiden tuotteiden lukumäärän, joiden ostamiseen on varaa.
-  const countBuyableItems = (items, balance) => {       
-    let total = 0
-    getPurchasableItems(items).forEach(item => {
-      if (item.price <= balance) total++
-    })
-    return total
-  }
    }
   }
   return (
