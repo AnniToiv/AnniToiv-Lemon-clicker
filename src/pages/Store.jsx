@@ -1,10 +1,12 @@
+import getPurchasableItems from '../utils/getPurchasableItems'
+
 import Item from '../components/Item'
 
 import Header from '../components/Header'
 
 function Store(props) {
   // Muodostetaan renderöitävä tuotelista.
-  const items = props.storeitems.map(item => (
+  const items = getPurchasableItems(props.storeitems).map(item => (
     <Item key={item.id}
           item={item}
           handlePurchase={props.handlePurchase} 
