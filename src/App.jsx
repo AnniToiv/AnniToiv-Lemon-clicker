@@ -1,3 +1,5 @@
+import round from './utils/round'
+
 import items from './config/items.js'
 
 import AppRouter from './components/AppRouter'
@@ -16,9 +18,11 @@ function App() {
     // Kasvatetaan napautusten lukumäärää yhdellä.
     newstats.clicks = newstats.clicks + 1;
         // Kasvatetaan sitruunoiden määrää kasvatusarvolla.
-    newstats.balance = newstats.balance + newstats.increase
+     newstats.balance = round(newstats.balance + newstats.increase,1)
     // Tallennetaan päivitetty stats-muuttuja.
     setStats(newstats); 
+   }
+
       const handlePurchase = (id) => {
     // Etsitään tunnistetta vastaavan tuotteen indeksi taulukosta.
     const index = storeitems.findIndex(storeitem => storeitem.id == id)
@@ -30,16 +34,27 @@ function App() {
       // Kasvatetaan tuotteiden määrää yhdellä.
       newstoreitems[index].qty++
       // Vähännetään varoista tuotteen hinta.
-      newstats.balance = newstats.balance - newstoreitems[index].price
+          newstats.balance = round(newstats.balance - newstoreitems[index].price,1)
             // Lasketaan tuotteen uusi hinta.
       newstoreitems[index].price =
         Math.floor(newstoreitems[index].baseprice * Math.pow(1.15,newstoreitems[index].qty))
-      // TODO lasketaan uusi kasvatusarvo
+            // Koostemuuttujien esittely.
+      let increase = 1
+      let upgrades = 0
+      // Käydään kaupan tuotteet yksitellen lävitse.
+      for (let i=0; i<newstoreitems.length; i++) {
+        // Lisätään tuotteiden määrä kokonaismäärään.
+        upgrades = upgrades + newstoreitems[i].qty
+        // Lisätään tuotteen vaikutus kasvatusarvoon.
+        increase = increase + newstoreitems[i].multiplier*newstoreitems[i].qty
+      }
+      // Tallennetaan lasketut koostearvot.
+        newstats.increase = round(increase,1)
+      newstats.upgrades = upgrades
       // Tallennetaan uudet tilamuuttujien arviot.
       setStoreitems(newstoreitems)
       setStats(newstats)
-    }
-  }
+   }
   }
   return (
     <AppRouter stats={stats} 
