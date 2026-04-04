@@ -10,7 +10,7 @@ function Settings(props) {
           <h2>lemon stats</h2>
           <div>
                 <Stat title="in bank" value={props.stats.balance} />
-            <Stat title="per click" value={props.stats.increase} 
+            <Stat title="per click" value={props.stats.increase} />
             <Stat title="collected" value={props.stats.collected} />
             <Stat title="clicks" value={props.stats.clicks} />
             <Stat title="upgrades" value={props.stats.upgrades} />
