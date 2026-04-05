@@ -12,11 +12,7 @@ function Reset(props) {
            Jatkamalla tiedot nollautuvat ja peli alkaa
            alusta.</p>
         <p>Kirjoita teksti <span>{props.resetvalue}</span> alla olevaan kenttään.</p>
-         <div>
-          <input type="text"
-                 value={value}
-                 onChange={(e) => {setValue(e.target.value)}} />
-        </div>
+        
         <div>
           <input type="text"
                  value={value}
@@ -25,7 +21,7 @@ function Reset(props) {
         </div>
                 <button disabled={props.resetvalue==value?false:true}>Poista suoritustiedot</button>
       </div>
-    </div>
+    
     )
   } else { 
     return (
@@ -34,4 +30,5 @@ function Reset(props) {
       </div>
     )
   }
+}
 export default Reset
