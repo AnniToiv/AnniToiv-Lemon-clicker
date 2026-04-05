@@ -5,7 +5,6 @@ function Reset(props) {
     const [showForm, setShowForm] = useState(false)
   if (showForm) {
     return (
-      <div>    
       <div className="reset reset_box">
         <h2>Suoritustietojen poistaminen</h2>
         <p>Varoitus! Olet poistamassa kaikki,
@@ -22,10 +21,7 @@ function Reset(props) {
           <input type="text"
                  value={value}
                  onChange={(e) => {setValue(e.target.value)}} />
-                <div>
-          <input type="text"
-                 value={value}
-                 onChange={(e) => {setValue(e.target.value)}} />
+                
         </div>
                 <button disabled={props.resetvalue==value?false:true}>Poista suoritustiedot</button>
       </div>
@@ -38,5 +34,4 @@ function Reset(props) {
       </div>
     )
   }
-}
 export default Reset
