@@ -1,6 +1,11 @@
 import { useState } from 'react'
 
 function Reset(props) {
+    const handleReset = () => {
+    // Nollataan pelin tiedot ja tyhjennetään tekstikenttä.
+    props.handleReset()
+    setValue("")
+  }
   const [value, setValue] = useState("")
     const [showForm, setShowForm] = useState(false)
   if (showForm) {
@@ -19,7 +24,8 @@ function Reset(props) {
                  onChange={(e) => {setValue(e.target.value)}} />
                 
         </div>
-                <button disabled={props.resetvalue==value?false:true}>Poista suoritustiedot</button>
+                  <button disabled={props.resetvalue==value?false:true}
+                onClick={handleReset}>Poista suoritustiedot</button>
       </div>
     
     )

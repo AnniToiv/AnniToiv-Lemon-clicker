@@ -53,7 +53,8 @@ const [stats, setStats] = useState(initialstats)
     // Varmistetaan, että käyttäjällä on varaa ostaa tuote.
     if (stats.balance >= storeitems[index].price) {
       // Tehdään kopiot tilamuuttujista.
-      let newstoreitems = [...storeitems]
+       // Tehdään kopiot tilamuuttujista.
+      let newstoreitems = JSON.parse(JSON.stringify(storeitems))
       let newstats = {...stats}
       // Kasvatetaan tuotteiden määrää yhdellä.
       newstoreitems[index].qty++
@@ -82,11 +83,17 @@ const [stats, setStats] = useState(initialstats)
       setStats(newstats)
    }
   }
-  return (
-    <AppRouter stats={stats} 
-               storeitems={storeitems} 
-               handleClick={handleClick} 
-               handlePurchase={handlePurchase} />
+    const handleReset = () => {
+    // Päivitetään tilamuuttujat alkuarvoihin.
+    setStats(initialstats)
+    setStoreitems(items)
+  }
+  return (    
+              <AppRouter stats={stats}
+               storeitems={storeitems}
+               handleClick={handleClick}
+               handlePurchase={handlePurchase}
+               handleReset={handleReset} />
   )
 }
 

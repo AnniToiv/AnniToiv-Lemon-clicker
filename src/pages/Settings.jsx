@@ -18,7 +18,8 @@ function Settings(props) {
             <Stat title="upgrades" value={props.stats.upgrades} />
           </div>
         </div>
-         <Reset resetvalue={props.stats.clicks} />
+          <Reset resetvalue={props.stats.clicks}
+               handleReset={props.handleReset} />
       </div>
     </div>
   )
